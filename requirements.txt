@@ -1,0 +1,6 @@
+numpy==2.2.1
+pandas==2.2.3
+scikit-learn==1.6.0
+streamlit==1.41.1
+altair==5.5.0
+pytest==8.3.4
