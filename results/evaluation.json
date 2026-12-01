@@ -1,0 +1,45 @@
+{
+  "dataset": "UCI Diabetes 130-US Hospitals for Years 1999-2008",
+  "seed": 42,
+  "test_size_fraction_of_patients": 0.25,
+  "n_rows": 101766,
+  "n_unique_patients": 71518,
+  "n_train_rows": 76124,
+  "n_test_rows": 25642,
+  "n_train_patients": 53638,
+  "n_test_patients": 17880,
+  "positive_test_rows": 2936,
+  "target": "readmitted == \"<30\"",
+  "model": {
+    "name": "LogisticRegression",
+    "configuration": "median imputation + standard scaling for numeric; constant imputation + one-hot encoding (min_frequency=25) for categorical; unweighted L2 liblinear logistic regression (C=1.0, max_iter=1000, random_state=42)",
+    "top_10_percent_recall": {
+      "fraction_prioritized": 0.1,
+      "n_prioritized": 2565,
+      "positive_cases_found": 704,
+      "positive_cases_total": 2936,
+      "recall": 0.23978201634877383
+    },
+    "brier_score": 0.09697009262339847,
+    "roc_auc": 0.6615832705515905
+  },
+  "baseline": {
+    "name": "Prior-utilization ranking",
+    "score": "number_inpatient + 0.5*number_emergency + 0.1*number_outpatient",
+    "top_10_percent_recall": {
+      "fraction_prioritized": 0.1,
+      "n_prioritized": 2565,
+      "positive_cases_found": 624,
+      "positive_cases_total": 2936,
+      "recall": 0.2125340599455041
+    },
+    "brier_score": null,
+    "roc_auc": null
+  },
+  "notes": [
+    "All encounters for each patient are confined to one split.",
+    "Top-decile recall selects ceil(0.10 * number of test encounters), then divides positives selected by all positive test encounters.",
+    "The baseline is a ranking score, not a probability estimator.",
+    "Retrospective prediction metrics do not estimate the effect of follow-up calls."
+  ]
+}
